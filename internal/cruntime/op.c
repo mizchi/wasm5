@@ -190,15 +190,19 @@ typedef struct {
 typedef int (*OpFn)(CRuntime*, uint64_t*, uint64_t*, uint64_t*);
 
 // Force tail call optimization for threaded code dispatch
-// Use __has_attribute to check if musttail is supported (works on Clang and GCC 13+)
+// Prefer an explicit tail call when the compiler supports it.
 #ifdef __has_attribute
 #  if __has_attribute(musttail)
 #    define MUSTTAIL __attribute__((musttail))
-#  else
-#    define MUSTTAIL
 #  endif
-#else
+#endif
+
+#ifndef MUSTTAIL
 #  define MUSTTAIL
+// Older GCC versions need sibling-call optimization even in debug builds.
+#  if defined(__GNUC__) && !defined(__clang__)
+#    pragma GCC optimize ("O2")
+#  endif
 #endif
 
 static int g_validate_code = 0;

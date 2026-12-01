@@ -851,6 +851,7 @@ priv suberror TestUnsupported {
 
 ///|
 /// Special expected value that represents "any NaN" or type-only checks
+#derive(Debug)
 enum ExpectedValue {
   Exact(@wasm5_runtime.Value)
   AnyF32Nan // nan:arithmetic for f32 - any NaN value is acceptable
@@ -868,7 +869,7 @@ enum ExpectedValue {
   // nullexternref) are represented identically as Ref(None). The type
   // distinction only exists during validation, not at runtime.
   AnyRefNull // any null reference
-} derive(Debug)
+}
 
 ///|
 /// Parse i32 value string, handling both signed and unsigned representations

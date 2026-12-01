@@ -16,13 +16,14 @@ pub fn wat_to_module(String) -> @core.Module raise WatError
 pub fn wat_to_wasm(String) -> Bytes raise WatError
 
 // Errors
+#derive(@debug.Debug)
 pub suberror WatError {
   InvalidSyntax(String)
   InvalidNumber(String)
   UnknownIdentifier(String)
   Unsupported(String)
   Encode(String)
-} derive(@debug.Debug)
+}
 pub fn WatError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
