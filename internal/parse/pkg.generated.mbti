@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/wasm5/internal/parse"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/wasm5/internal/core",
+}
+
+// Values
+pub fn parse(Bytes) -> @core.Module raise ParseError
+
+pub fn parse_novalidate(Bytes) -> @core.Module raise ParseError
+
+// Errors
+#derive(@debug.Debug)
+pub suberror ParseError {
+  UnexpectedEof
+  InvalidMagic
+  UnsupportedVersion
+  InvalidFormat(String)
+}
+pub fn ParseError::output(Self, &Logger) -> Unit
+pub fn ParseError::to_repr(Self) -> @debug.Repr
+pub fn ParseError::to_string(Self) -> String
+pub impl Show for ParseError
+
+// Types and methods
+
+// Type aliases
+
+// Traits

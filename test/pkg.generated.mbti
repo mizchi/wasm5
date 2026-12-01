@@ -1,24 +1,38 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitlang/wasm5/test"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
-pub async fn process_wast_file(String, String) -> (Array[TestFailure], Int)
+pub async fn process_wast_file(String, String, runtime_type? : RuntimeType) -> (Array[TestFailure], Int32, Array[String])
+
+pub async fn process_wast_file_cruntime(String, String) -> (Array[TestFailure], Int32, Array[String])
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 type ExpectedValue
-pub impl Show for ExpectedValue
+pub fn ExpectedValue::to_repr(Self) -> @debug.Repr
+
+pub(all) enum RuntimeType {
+  MoonBit
+  CRuntime
+}
 
 pub struct TestFailure {
-  line : Int
+  line : Int32
   test_type : String
   message : String
   source_file : String
 }
+pub fn TestFailure::output(Self, &Logger) -> Unit
+pub fn TestFailure::to_string(Self) -> String
 pub impl Show for TestFailure
 
 // Type aliases
+pub using @moonbitlang/core/test {type Test}
 
 // Traits
-
